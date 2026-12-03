@@ -4,7 +4,11 @@ A simple, clean FreeCAD setup that sets sane defaults and mimics Onshape in navi
 
 ## Installation
 
-Copy `config/user.cfg` to your FreeCAD user config directory. Alternatively, modify `setup.sh` to your needs and use that.
+Tested with **FreeCAD 26.3**.
+
+Copy `config/user.cfg` to your FreeCAD user config directory (`~/.config/FreeCAD/v26-3/` on Linux). Alternatively, modify `install.sh` to your needs and run it. **Warning:** it deletes all existing FreeCAD config, data and cache before installing.
+
+`user.cfg` only contains parameters that differ from the FreeCAD defaults.
 
 ## Changes
 
@@ -12,7 +16,7 @@ Copy `config/user.cfg` to your FreeCAD user config directory. Alternatively, mod
 
 | Setting | Value | Notes |
 |---|---|---|
-| Navigation style | TinkerCAD | Closest to Onshape mouse navigation |
+| Navigation style | TinkerCAD | Same mouse buttons as Onshape |
 | Orbit style | Trackball Classic | Industry standard CAD orbit style |
 | Rotation mode | Object Center | Cursor first, then object center |
 | Pick radius | 10px | Easier selection |
@@ -26,6 +30,10 @@ Copy `config/user.cfg` to your FreeCAD user config directory. Alternatively, mod
 - Reduced toolbar clutter
 - Toolbar icon size set to 32px
 - Decimal separator follows system locale
+- Start page disabled
+- Tasks panel docked on the right (not overlay)
+- Plain white 3D view background (no gradient)
+- Onshape-like sketch colors for the white background
 
 ### Workbenches and Toolbar Layout
 
@@ -43,7 +51,7 @@ Toolbar reduced to two lines.
 
 ## Keyboard Shortcuts
 
-The default FreeCAD shortcuts are terrible in regards to UX, thus the most used Sketcher and Part Design shortcuts are changed to be single-key, simple to remember, and consistent with Onshape where possible. Many default FreeCAD shortcuts (especially multi-key view shortcuts) are cleared to avoid conflicts. 
+The default FreeCAD shortcuts are terrible in regards to UX, thus the most used Sketcher and Part Design shortcuts are changed to be single-key, simple to remember, and consistent with Onshape where possible. All default plain-key Sketcher shortcuts (e.g. `G, L`, `K, D`, `C`, `L`) are cleared so only the ones below are left. Ctrl-based Sketcher shortcuts (copy/cut/paste) are kept.
 
 ### Part Design
 
@@ -66,8 +74,8 @@ The default FreeCAD shortcuts are terrible in regards to UX, thus the most used 
 | `L` | Polyline |
 | `R` | Center Rectangle |
 | `C` | Circle |
-| `F` | Point Fillet |
-| `U` | External Geometry (project edges) |
+| `F` | Fillet (preserve corner is on by default) |
+| `U` | External Projection (project edges) |
 | `X` | Trim |
 | `Q` | Toggle Construction Mode |
 | `Q, Q` | Toggle Driving Constraint |
@@ -79,5 +87,6 @@ The default FreeCAD shortcuts are terrible in regards to UX, thus the most used 
 | `E` | Equal Constraint |
 | `S` | Symmetric Constraint |
 | `B` | Parallel Constraint |
+| `D` | Dimension |
 | `N` | View Sketch (fit sketch to screen) |
 | `N, N` | View Section (cut away model in sketch) |
